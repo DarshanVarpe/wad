@@ -1,0 +1,52 @@
+SALESFORCE – CREATE STUDENT MANAGEMENT SYSTEM
+
+1. Create Object
+- Go to Setup
+- Open Object Manager
+- Click "Create"
+- Select "Custom Object"
+- Enter Object Name: Student
+- Click Save
+
+----------------------------------------
+
+2. Create Fields
+- Go to "Fields & Relationships"
+- Click "New"
+- Select Data Type (e.g., Text)
+- Enter Field Name (e.g., Name, Roll No, etc.)
+- Click Save
+- Repeat for all required fields
+
+----------------------------------------
+
+3. Create Tab for Object
+- In Setup, search "Tabs"
+- Click "New" under Custom Object Tabs
+- Select Object: Student
+- Choose Tab Style
+- Click Next → Next → Save
+
+----------------------------------------
+
+4. Add Object to App
+- Go to Setup
+- Search "App Manager"
+- Click "New Lightning App"
+- Enter App Name
+- Click Next
+- Select Navigation Items → Add "Student"
+- Click Next
+- Select Profile: System Administrator
+- Click Save
+
+----------------------------------------
+
+5. Access the Application
+- Click App Launcher (top-left grid icon)
+- Search "Student Management System"
+- Open it
+
+----------------------------------------
+
+DONE ✅

@@ -1,0 +1,126 @@
+VM to VM File Transfer using SCP (Kali → Ubuntu)
+
+----------------------------------------
+
+PREREQUISITES
+
+1. Create Virtual Machines
+
+- Open Oracle VirtualBox
+- Click "New"
+- Enter Name: Kali
+- Select ISO Image (Kali ISO)
+- Click Next
+- Enter Username and Password
+- Click Next
+- Keep remaining settings default → Finish
+
+- Repeat same steps for:
+  Ubuntu (or Cloudera) using respective ISO
+
+----------------------------------------
+
+2. Configure Network (IMPORTANT)
+
+- Open VirtualBox
+- Go to File → Tools → Network Manager
+- Select "NAT Network"
+- Click "Create"
+
+- For each VM (Kali & Ubuntu):
+  Go to Settings → Network
+  Attached to: NAT Network
+  Select the created network
+  Click OK
+
+----------------------------------------
+
+3. Notes
+- Both VMs must be on same network
+- Internet not required (except for installing SSH)
+
+----------------------------------------
+
+SERVER (Ubuntu VM)
+
+1. Update system
+sudo apt update
+
+2. Install SSH server
+sudo apt install openssh-server
+
+3. Enable and start SSH
+sudo systemctl enable ssh
+sudo systemctl start ssh
+
+4. Check SSH status
+sudo systemctl status ssh
+(Should show: active)
+
+5. Get IP address
+ifconfig
+OR
+ip a
+(Note IP like: 192.168.1.5)
+
+6. Get username and destination path
+whoami
+pwd
+
+----------------------------------------
+
+CLIENT (Kali VM)
+
+1. Update system
+sudo apt update
+
+2. Get IP address
+ifconfig
+(Note "inet x.x.x.x")
+
+3. Check connection (optional)
+ping <Ubuntu_IP>
+
+4. Enable SSH
+sudo systemctl enable ssh
+
+5. Create a file
+
+echo hello world > test.txt
+cat test.txt
+
+(Optional: edit using nano)
+nano test.txt
+
+Saving in nano:
+Ctrl + O → Enter (save)
+Ctrl + X → Exit
+
+Note:
+- Get username from server using: whoami
+- Get path using: pwd
+
+----------------------------------------
+
+6. Transfer file using SCP
+
+scp test.txt <username>@<Ubuntu_IP>:destination_path
+
+Example:
+scp test.txt ashmit@192.168.1.5:/home/ashmit/
+
+----------------------------------------
+
+7. Enter password
+Enter Ubuntu VM password → file will be transferred
+
+----------------------------------------
+
+COMMON ERRORS
+
+1. Connection refused
+→ SSH not running
+sudo systemctl start ssh
+
+2. Permission denied
+→ Check username, password, and destination path

@@ -1,0 +1,40 @@
+/* Page Styling */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #36d1dc, #5b86e5);
+    margin: 0;
+    padding: 0;
+}
+
+/* Heading */
+h2 {
+    text-align: center;
+    margin-top: 30px;
+    color: #333;
+}
+
+/* List container */
+#userList {
+    list-style: none;
+    padding: 0;
+    width: 300px;
+    margin: 30px auto;
+}
+
+/* Each user card */
+#userList li {
+    background: white;
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 16px;
+    box-shadow: 0px 3px 10px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+}
+
+/* Hover effect */
+#userList li:hover {
+    transform: scale(1.05);
+    background: #f0f8ff;
+}
